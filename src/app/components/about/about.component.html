@@ -1,16 +1,28 @@
-<section id="about" class="py-24 px-6 bg-white">
-  <div class="max-w-5xl mx-auto">
-    <h2 class="text-3xl font-bold mb-6">About me</h2>
-    <p class="max-w-2xl text-slate-600 leading-relaxed">
-      Write 3-4 sentences here: who you are, what you're learning,
-      and what kind of work you want to do.
-    </p>
-    <div class="flex flex-wrap gap-2 mt-6">
-      @for (skill of skills; track skill) {
-        <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
-          {{ skill }}
-        </span>
-      }
+<section id="about" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div appReveal>
+      <p class="text-indigo-400 font-medium mb-2">Who I am</p>
+      <h2 class="font-display text-4xl font-bold text-white mb-6">About me</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">
+        I'm a computer engineering graduate with hands-on experience building web and
+        mobile applications. I work on both front-end and back-end, with SQL and NoSQL
+        databases, and I'm comfortable with the whole cycle: analysing requirements,
+        development, testing and deployment.
+      </p>
+      <p class="text-slate-400 leading-relaxed">
+        I've worked in agile teams, collaborated with senior developers, and supported
+        real clients after delivery. I'm now deepening my skills with Angular and NestJS.
+      </p>
+    </div>
+
+    <div appReveal style="transition-delay: 150ms"
+         class="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-4">
+      <h3 class="font-display text-lg text-white">Quick facts</h3>
+      <p class="flex gap-3"><span>🎓</span> Licence professionnelle in Computer Engineering</p>
+      <p class="flex gap-3"><span>💼</span> Full-stack experience at BOLTSYSTEME and as a freelancer</p>
+      <p class="flex gap-3"><span>📍</span> Casablanca, Morocco</p>
+      <p class="flex gap-3"><span>🗣️</span> Arabic (native), French (advanced), English (fluent)</p>
+      <p class="flex gap-3"><span>📚</span> Currently learning Angular and NestJS</p>
     </div>
   </div>
 </section>

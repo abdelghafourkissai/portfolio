@@ -1,10 +1,36 @@
-<nav class="fixed top-0 inset-x-0 z-10 bg-slate-900/90 backdrop-blur text-white">
-  <div class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
-    <span class="font-bold text-lg">Abdelghafour</span>
-    <div class="flex gap-6 text-sm">
-      <a href="#about" class="hover:text-blue-400">About</a>
-      <a href="#projects" class="hover:text-blue-400">Projects</a>
-      <a href="#contact" class="hover:text-blue-400">Contact</a>
-    </div>
+<header
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
+  [class]="scrolled() || menuOpen() ? 'bg-slate-950/80 backdrop-blur-lg border-b border-white/10' : ''"
+>
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
+    <a href="#" class="font-display font-bold text-xl text-white">
+      ABDELGHAFOUR KISSAI<span class="text-indigo-400">.</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm">
+      @for (l of links; track l.id) {
+        <a
+          [href]="'#' + l.id"
+          class="transition-colors hover:text-white"
+          [class]="active() === l.id ? 'text-white' : 'text-slate-400'"
+        >{{ l.label }}</a>
+      }
+      <a href="cv.pdf" download
+         class="px-4 py-2 rounded-lg border border-indigo-400/50 text-indigo-300 hover:bg-indigo-500/10 transition">
+        Résumé
+      </a>
+    </nav>
+
+    <button class="md:hidden text-white text-2xl" (click)="toggle()" aria-label="Toggle menu">
+      {{ menuOpen() ? '✕' : '☰' }}
+    </button>
   </div>
-</nav>
+
+  @if (menuOpen()) {
+    <nav class="md:hidden flex flex-col gap-4 px-6 pb-6 text-slate-300">
+      @for (l of links; track l.id) {
+        <a [href]="'#' + l.id" (click)="close()">{{ l.label }}</a>
+      }
+    </nav>
+  }
+</header>
