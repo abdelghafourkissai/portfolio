@@ -4,8 +4,9 @@
 >
   <div class="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
     <a href="#" class="font-display font-bold text-xl text-white">
-      ABDELGHAFOUR KISSAI<span class="text-indigo-400">.</span>
-    </a>
+  <span class="hidden sm:inline">ABDELGHAFOUR KISSAI</span>
+  <span class="sm:hidden">AK</span><span class="text-indigo-400">.</span>
+</a>
 
     <nav class="hidden md:flex items-center gap-8 text-sm">
       @for (l of links; track l.id) {
@@ -15,7 +16,7 @@
           [class]="active() === l.id ? 'text-white' : 'text-slate-400'"
         >{{ l.label }}</a>
       }
-      <a href="cv.pdf" download
+      <a href="Abdelghafour_Kissai_CV.pdf" download="Abdelghafour_Kissai_CV.pdf"
          class="px-4 py-2 rounded-lg border border-indigo-400/50 text-indigo-300 hover:bg-indigo-500/10 transition">
         Résumé
       </a>
@@ -27,10 +28,11 @@
   </div>
 
   @if (menuOpen()) {
-    <nav class="md:hidden flex flex-col gap-4 px-6 pb-6 text-slate-300">
-      @for (l of links; track l.id) {
-        <a [href]="'#' + l.id" (click)="close()">{{ l.label }}</a>
-      }
-    </nav>
-  }
+  <nav class="md:hidden flex flex-col gap-4 px-6 pb-6 text-slate-300">
+    @for (l of links; track l.id) {
+      <a [href]="'#' + l.id" (click)="close()">{{ l.label }}</a>
+    }
+    <a href="Abdelghafour_Kissai_CV.pdf" target="_blank" rel="noopener" class="text-indigo-300">Résumé</a>
+  </nav>
+}
 </header>
